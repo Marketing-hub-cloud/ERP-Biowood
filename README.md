@@ -14,6 +14,7 @@ cp .env.example .env          # กรอก DATABASE_URL, DIRECT_URL, AUTH_SECR
 npx auth secret               # (หรือสร้าง AUTH_SECRET เอง)
 npm run db:migrate            # สร้างตาราง
 npm run db:seed               # admin + กลุ่มตัวอย่าง + ข้อมูลบริษัท
+npm run seed:demo             # (ไม่บังคับ) ข้อมูลตัวอย่างให้ Dashboard มีตัวเลข — --reset สร้างใหม่, --remove ลบ
 npm run dev                   # http://localhost:3000
 ```
 

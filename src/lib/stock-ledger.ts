@@ -155,7 +155,8 @@ export async function cancelReceipt(tx: TxClient, receiptId: string, actorId: st
 
 // ───────────── นำออก ─────────────
 
-export async function postIssue(tx: TxClient, issueId: string, actorId: string) {
+/** occurredAt = วันเวลาที่มีผลของ movement (ค่าเริ่มต้น = ตอนนี้; ใช้กับข้อมูลย้อนหลัง เช่น ข้อมูลตัวอย่าง) */
+export async function postIssue(tx: TxClient, issueId: string, actorId: string, opts: { occurredAt?: Date } = {}) {
   assertDraft(await lockDoc(tx, "goods_issues", issueId));
   const doc = await tx.goodsIssue.findUniqueOrThrow({
     where: { id: issueId },
@@ -189,7 +190,7 @@ export async function postIssue(tx: TxClient, issueId: string, actorId: string) 
       refId: doc.id,
       refLineId: l.id,
       refDocNo: doc.docNo,
-      occurredAt: now,
+      occurredAt: opts.occurredAt ?? now,
       createdById: actorId,
     })),
   });

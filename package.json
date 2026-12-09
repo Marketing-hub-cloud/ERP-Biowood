@@ -13,6 +13,7 @@
     "db:migrate:create": "prisma migrate dev --create-only",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
+    "seed:demo": "tsx scripts/seed-demo.ts",
     "db:studio": "prisma studio",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
